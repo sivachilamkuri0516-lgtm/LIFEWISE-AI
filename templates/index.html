@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LIFEWISE AI - a personal everyday life, finance, wellness and sustainability organizer.">
+  <title>LIFEWISE AI | Your Everyday Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">L</span><span>LIFEWISE <small>AI</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="everyday"><span>✓</span> Everyday Life</button>
+        <button class="nav-link" data-page="finance"><span>₹</span> Finance</button>
+        <button class="nav-link" data-page="wellness"><span>♡</span> Health & Safety</button>
+        <button class="nav-link" data-page="environment"><span>♧</span> Environment</button>
+        <button class="nav-link" data-page="technology"><span>⌘</span> Technology</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span>🔒</span><div><b>Your data stays local</b><small>This starter stores records in a local SQLite database.</small></div></div>
+        <div class="profile"><div class="avatar">Y</div><div><b>Your workspace</b><small>Personal account</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions"><span class="date-pill" id="todayDate"></span><span class="status-dot"></span><span class="online-text">Local workspace</span></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div><h1>Make life a little <span>simpler.</span></h1><p>Keep track of what matters, all in one place.</p></div>
+          <div class="welcome-art">✦</div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon purple">✓</span></div><strong id="statTasks">0 / 0</strong><small>Keep moving forward</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Finance balance</span><span class="stat-icon green">₹</span></div><strong id="statBalance">₹0.00</strong><small>Income minus expenses</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Wellness check-ins</span><span class="stat-icon orange">♡</span></div><strong id="statWellness">0</strong><small>Your personal check-in log</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Eco activities</span><span class="stat-icon blue">♧</span></div><strong id="statEco">0</strong><small>Small actions add up</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Jump into the tools you use most.</p></div></div>
+            <div class="quick-grid">
+              <button class="quick-action" data-go="everyday"><span class="quick-icon purple">✓</span><b>Add a task</b><small>Plan your day</small></button>
+              <button class="quick-action" data-go="finance"><span class="quick-icon green">₹</span><b>Track money</b><small>Record income or spend</small></button>
+              <button class="quick-action" data-go="wellness"><span class="quick-icon orange">♡</span><b>Wellness check-in</b><small>Record how you feel</small></button>
+              <button class="quick-action" data-go="environment"><span class="quick-icon blue">♧</span><b>Log eco action</b><small>Track a good habit</small></button>
+            </div>
+          </article>
+          <article class="panel assistant-panel"><div class="panel-heading"><div><span class="ai-label">✦ LIFEWISE GUIDE</span><h2>How can I help?</h2><p>Ask for simple everyday organization tips.</p></div></div>
+            <div class="assistant-sample">“Help me organize my week”</div>
+            <button class="primary-btn full" data-go="technology">Open assistant <span>→</span></button>
+            <small class="muted">Starter version uses built-in guidance, not a live AI model.</small>
+          </article>
+        </div>
+        <article class="panel tip-panel"><div class="tip-symbol">✦</div><div><b>A small step for today</b><p>Choose one important task, give it a realistic deadline, and start with the first 10 minutes.</p></div></article>
+      </section>
+
+      <section class="page" id="page-everyday">
+        <div class="page-heading"><div><div class="eyebrow">EVERYDAY LIFE</div><h1>Make room for what matters.</h1><p>Organize your tasks and keep important work visible.</p></div></div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Add a task</h2><p>Keep the next step clear and manageable.</p></div></div>
+            <form id="taskForm" class="stack-form">
+              <label>Task name<input id="taskTitle" placeholder="e.g. Finish project outline" required maxlength="120"></label>
+              <label>Due date<input id="taskDue" type="date"></label>
+              <button class="primary-btn">Add task <span>＋</span></button>
+            </form>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h2>Your task list</h2><p>Mark a task complete when you finish it.</p></div><span class="count-pill" id="taskCount">0 tasks</span></div><div id="taskList" class="list-area"><div class="empty-state">No tasks yet. Add your first task.</div></div></article>
+        </div>
+        <article class="notice"><b>Reminder:</b> This starter shows due dates in your task list. It does not send background notifications while the browser is closed.</article>
+      </section>
+
+      <section class="page" id="page-finance">
+        <div class="page-heading"><div><div class="eyebrow">FINANCE ORGANIZER</div><h1>Understand your money.</h1><p>Record transactions and review your personal totals.</p></div></div>
+        <div class="stat-grid finance-stats">
+          <article class="stat-card"><div class="stat-top"><span>Total income</span><span class="stat-icon green">↗</span></div><strong id="incomeTotal">₹0.00</strong></article>
+          <article class="stat-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon orange">↘</span></div><strong id="expenseTotal">₹0.00</strong></article>
+          <article class="stat-card"><div class="stat-top"><span>Current balance</span><span class="stat-icon purple">₹</span></div><strong id="balanceTotal">₹0.00</strong></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Record transaction</h2><p>Enter an income or expense.</p></div></div>
+            <form id="financeForm" class="stack-form">
+              <label>Transaction type<select id="moneyKind"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+              <label>Category<input id="moneyCategory" placeholder="e.g. Food, Salary, Travel" required maxlength="50"></label>
+              <label>Amount (₹)<input id="moneyAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+              <label>Note (optional)<input id="moneyNote" placeholder="Short description" maxlength="120"></label>
+              <button class="primary-btn">Save transaction <span>＋</span></button>
+            </form>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest 30 records.</p></div></div><div id="transactionList" class="list-area"><div class="empty-state">No transactions recorded yet.</div></div></article>
+        </div>
+        <p class="fine-print">This is a record-keeping tool, not financial, investment, tax or lending advice. Do not enter bank passwords, card numbers or one-time codes.</p>
+      </section>
+
+      <section class="page" id="page-wellness">
+        <div class="page-heading"><div><div class="eyebrow">HEALTH & SAFETY AWARENESS</div><h1>Look after your well-being.</h1><p>Keep simple personal check-ins and trusted contacts together.</p></div></div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Daily wellness check-in</h2><p>Record a mood and a simple routine note.</p></div></div>
+            <form id="wellnessForm" class="stack-form">
+              <label>How are you feeling?<select id="mood"><option>Good</option><option>Okay</option><option>Tired</option><option>Stressed</option><option>Low</option></select></label>
+              <label>Water glasses (optional)<input id="waterGlasses" type="number" min="0" max="30" value="0"></label>
+              <label>Note (optional)<textarea id="wellnessNote" rows="3" placeholder="A routine, activity or thought..."></textarea></label>
+              <button class="primary-btn">Save check-in <span>＋</span></button>
+            </form>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h2>Trusted contacts</h2><p>Store contacts you may need to reach.</p></div></div>
+            <form id="contactForm" class="stack-form compact-form">
+              <label>Name<input id="contactName" required placeholder="Contact name"></label>
+              <label>Phone number<input id="contactPhone" required type="tel" placeholder="Phone number"></label>
+              <label>Relationship (optional)<input id="contactRelation" placeholder="e.g. Parent"></label>
+              <button class="secondary-btn">Add trusted contact</button>
+            </form>
+            <div id="contactList" class="list-area small-list"></div>
+          </article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h2>Recent check-ins</h2><p>Your personal log.</p></div></div><div id="wellnessList" class="list-area"></div></article>
+        <div class="notice"><b>Important:</b> LIFEWISE AI does not diagnose, treat or monitor medical conditions. For urgent danger or a medical emergency, contact local emergency services or a qualified professional. This website is not an emergency-response service.</div>
+      </section>
+
+      <section class="page" id="page-environment">
+        <div class="page-heading"><div><div class="eyebrow">ENVIRONMENT & SOCIETY</div><h1>Make everyday actions count.</h1><p>Record small actions that support a more sustainable routine.</p></div></div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Log an eco activity</h2><p>Track recycling, water or energy habits.</p></div></div>
+            <form id="ecoForm" class="stack-form">
+              <label>Activity<select id="ecoActivity"><option>Recycling</option><option>Reusable items</option><option>Water saved</option><option>Energy saved</option><option>Food waste reduced</option><option>Community cleanup</option><option>Tree planting</option></select></label>
+              <label>Quantity (optional)<input id="ecoQuantity" type="number" min="0" step="0.1" value="0"></label>
+              <label>Unit (optional)<input id="ecoUnit" placeholder="e.g. kg, litres, items"></label>
+              <label>Note (optional)<input id="ecoNote" placeholder="What did you do?"></label>
+              <button class="primary-btn">Save activity <span>＋</span></button>
+            </form>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h2>Your eco activity log</h2><p>Recent activities you've recorded.</p></div></div><div id="ecoList" class="list-area"></div></article>
+        </div>
+        <div class="notice"><b>Local guidance:</b> Recycling rules and waste collection differ by location. Check your local authority's instructions before disposing of materials.</div>
+      </section>
+
+      <section class="page" id="page-technology">
+        <div class="page-heading"><div><div class="eyebrow">TECHNOLOGY & AUTOMATION</div><h1>Useful tools, one workspace.</h1><p>Try the built-in guide and simple text utilities.</p></div></div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><span class="ai-label">✦ LIFEWISE GUIDE</span><h2>Ask the assistant</h2><p>Get basic tips for using the platform and organizing everyday life.</p></div></div>
+            <div id="chatMessages" class="chat-messages"><div class="chat-bubble bot">Hi! I’m the LIFEWISE starter guide. Ask me about planning, budgeting organization, wellness routines, recycling or digital safety.</div></div>
+            <form id="chatForm" class="chat-form"><input id="chatQuestion" placeholder="Type your question..." maxlength="500" required><button class="primary-btn">Send</button></form>
+            <p class="fine-print">This is a rule-based demo assistant, not a live AI model. Verify important information with trusted sources.</p>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h2>Text summarizer</h2><p>Create a short extract from text you provide.</p></div></div>
+            <div class="stack-form"><label>Paste your text<textarea id="summaryInput" rows="6" placeholder="Paste notes or a paragraph here..."></textarea></label><button class="secondary-btn" id="summarizeBtn">Make a short summary</button><label>Result<textarea id="summaryOutput" rows="4" readonly placeholder="Your summary will appear here."></textarea></label><button class="text-btn" id="copySummary">Copy result</button></div>
+          </article>
+        </div>
+        <div class="tool-grid">
+          <article class="panel mini-tool"><h3>Word counter</h3><textarea id="wordInput" rows="3" placeholder="Type or paste text..."></textarea><div class="counter-row"><span id="wordCount">0 words</span><span id="charCount">0 characters</span></div></article>
+          <article class="panel mini-tool"><h3>Quick text case</h3><textarea id="caseInput" rows="3" placeholder="Enter text..."></textarea><div class="button-row"><button class="small-btn" data-case="upper">UPPERCASE</button><button class="small-btn" data-case="lower">lowercase</button><button class="small-btn" data-case="title">Title Case</button></div><textarea id="caseOutput" rows="2" readonly placeholder="Converted text..."></textarea></article>
+        </div>
+      </section>
+
+      <footer class="footer">LIFEWISE AI <span>•</span> A personal organization demo. Built for learning and responsible use.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
